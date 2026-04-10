@@ -1,20 +1,40 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Navigation from "../components/Navigation.astro";
 import "../styles/index.css";
+const pageTitle = "About";
+const skills = [
+    "Flutter",
+    "Supabase",
+    "Android",
+    "Java",
+    "Firebase",
+    "UI/UX",
+    "React-Native",
+    "OS",
+    "Computer Networks",
+    "Python",
+    "FastAPI",
+    "Notion",
+    "ShadCN",
+    "Reusables",
+    "figma",
+    "FlutterFlow",
+    "MySQL",
+    "Claude",
+    "RayCast",
+];
+const skillsRow1 = skills.slice(0, Math.ceil(skills.length / 2));
+const skillsRow2 = skills.slice(Math.ceil(skills.length / 2));
 ---
 
 <Layout>
+    
     <header>
         <nav>
-
             <div class="nav-links">
-                <a href="#Projects">Projects</a>
-                <a href="#CV">CV</a>
-                <a href="#Blogs">Blogs</a>
-                <a href="#Resume">Resume</a>
-
+               <Navigation/>
             </div>
-
         </nav>
     </header>
     <p class="t1">Let's Build it Together.</p>
@@ -22,137 +42,193 @@ import "../styles/index.css";
         <div class="grid" id="card1">
             <div class="card-content">
                 <h3 class="card-title">Resido</h3>
-                <p class="card-description">In the age of acceleration, where convenience and efficiency are paramount,
-                    there is no single digital platform in India that customers can truly rely on for household
-                    services. The existing methods—calling local technicians, relying on word-of-mouth recommendations,
-                    or searching through scattered online listings—are outdated, time-consuming, and unreliable.</p>
+                <p class="card-description">
+                    In the age of acceleration, where convenience and efficiency
+                    are paramount, there is no single digital platform in India
+                    that customers can truly rely on for household services. The
+                    existing methods—calling local technicians, relying on
+                    word-of-mouth recommendations, or searching through
+                    scattered online listings—are outdated, time-consuming, and
+                    unreliable.
+                </p>
             </div>
             <div class="image-container">
-                <img src="/assets/iPhone 13.png" alt="iPhone mockup" class="phone-image">
+                <img
+                    src="/assets/iPhone 13.png"
+                    alt="iPhone mockup"
+                    class="phone-image"
+                />
             </div>
         </div>
-        <div class="grid" id="card2"> </div>
-        <div class="grid" id="card3"></div>
+        <div class="grid" id="card2"></div>
+        <div class="grid" id="card3">
+            <div class="card-content" style="margin: 0; padding: 0; height: 100%; width: 100%;">
+              
+            </div>
+        </div>
         <div class="grid" id="card4"></div>
         <div class="grid" id="card5"></div>
-
     </div>
 
     <section class="about-section-wrapper">
         <div class="about-container">
             <div class="about-left">
-                <h2 class="about-heading">About</h2>
+                <h2 class="about-heading">{pageTitle}</h2>
                 <p class="about-text">
-                    I'm a Flutter Developer focused on building scalable mobile apps with clean architecture and modern
-                    backend
-                    integrations.
-                    I've worked on real-world flows like authentication, real-time updates, and document-based signing
-                    using
-                    Supabase, with a strong focus on maintainable code and polished UX.
+                    I'm a Flutter Developer focused on building scalable mobile
+                    apps with clean architecture and modern backend
+                    integrations. I've worked on real-world flows like
+                    authentication, real-time updates, and document-based
+                    signing using Supabase, with a strong focus on maintainable
+                    code and polished UX.
                 </p>
             </div>
 
             <div class="about-right">
                 <div class="about-images">
-                    <img src="/assets/img (6).jpg" alt="Profile image 1" class="about-img">
-                    <img src="/assets/img (10).jpg" alt="Profile image 2" class="about-img">
+                    <img
+                        src="/assets/img (6).jpg"
+                        alt="Profile image 1"
+                        class="about-img"
+                    />
+                    <img
+                        src="/assets/img (10).jpg"
+                        alt="Profile image 2"
+                        class="about-img"
+                    />
                 </div>
 
                 <div class="clients-section">
                     <h3 class="clients-heading">skills / coursework / tools</h3>
-                    <div class="client-tags">
-                        <span class="client-tag">Flutter</span>
-                        <span class="client-tag">Supabase</span>
-                        <span class="client-tag">Android</span>
-                        <span class="client-tag">Java</span>
-                        <span class="client-tag">Firebase</span>
-                        <span class="client-tag">UI/UX</span>
-                        <span class="client-tag">DSA</span>
-                        <span class="client-tag">React-Native</span>
-                        <span class="client-tag">Nodejs</span>
-                        <span class="client-tag">OS</span>
-                        <span class="client-tag">AWS</span>
-                        <span class="client-tag">Computer Networks</span>
-                        <span class="client-tag">JavaScript</span>
-                        <span class="client-tag">Python</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        </div>
-        </div>
-        </div>
-    </section>
-
-    <section class="workex">
-        <div class="work-container">
-            <h2 class="work-heading">Work Experience</h2>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-date">2026-present</div>
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3 class="job-title">React-Native Intern</h3>
-                        <p class="job-company">Memighty</p>
-                        <ul class="job-description">
-                            <li>Currently working on React Native development projects</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date">Jul 2025 – Oct 2025</div>
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3 class="job-title">Freelance Flutter Developer</h3>
-                        <p class="job-company">E-Signature App - Remote</p>
-                        <ul class="job-description">
-                            <li>Delivered a custom E-Signature app with <strong>secure authentication
-                                    (Supabase)</strong> and <strong>real-time signature order logic</strong></li>
-                            <li>Integrated <strong>PDF rendering and signature embedding</strong></li>
-                            <li>Developed with <strong>Clean Architecture principles</strong> for a modular Flutter
-                                application</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date">May 2025 – Jul 2025</div>
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <h3 class="job-title">Flutter Development Intern</h3>
-                        <p class="job-company">AthlezTech - Remote</p>
-                        <ul class="job-description">
-                            <li>Designed & delivered <strong>MVP for a BLE-integrated Flutter cricket performance
-                                    app</strong></li>
-                            <li>Implemented <strong>BLE data parsing</strong> (speed, G-force, impact, orientation) and
-                                mock simulation tools</li>
-                            <li>Delivered functional MVP in <strong>under 4 weeks</strong>, facilitating hardware team
-                                testing</li>
-                        </ul>
+                    <div class="marquee-container">
+                        <div class="marquee-row">
+                            <div class="client-tags marquee-content">
+                                {
+                                    skillsRow1.map((skill) => (
+                                        <span class="client-tag">{skill}</span>
+                                    ))
+                                }
+                            </div>
+                            <div class="client-tags marquee-content">
+                                {
+                                    skillsRow1.map((skill) => (
+                                        <span class="client-tag">{skill}</span>
+                                    ))
+                                }
+                            </div>
+                        </div>
+                        <div class="marquee-row">
+                            <div class="client-tags marquee-content">
+                                {
+                                    skillsRow2.map((skill) => (
+                                        <span class="client-tag">{skill}</span>
+                                    ))
+                                }
+                            </div>
+                            <div class="client-tags marquee-content">
+                                {
+                                    skillsRow2.map((skill) => (
+                                        <span class="client-tag">{skill}</span>
+                                    ))
+                                }
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-
-    <script>
-        const observerOptions = {
-            threshold: 0.2,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.timeline-item').forEach(item => {
-            observer.observe(item);
-        });
-    </script>
 </Layout>
+
+<section class="workex">
+    <div class="work-container">
+        <h2 class="work-heading">Work Experience</h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2026-present</div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 class="job-title">React-Native Intern</h3>
+                    <p class="job-company">Memighty</p>
+                    <ul class="job-description">
+                        <li>
+                            Currently working on React Native development
+                            projects
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Jul 2025 – Oct 2025</div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 class="job-title">Freelance Flutter Developer</h3>
+                    <p class="job-company">E-Signature App - Remote</p>
+                    <ul class="job-description">
+                        <li>
+                            Delivered a custom E-Signature app with <strong
+                                >secure authentication (Supabase)</strong
+                            > and <strong
+                                >real-time signature order logic</strong>
+                        </li>
+                        <li>
+                            Integrated <strong
+                                >PDF rendering and signature embedding</strong>
+                        </li>
+                        <li>
+                            Developed with <strong
+                                >Clean Architecture principles</strong
+                            > for a modular Flutter application
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">May 2025 – Jul 2025</div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3 class="job-title">Flutter Development Intern</h3>
+                    <p class="job-company">AthlezTech - Remote</p>
+                    <ul class="job-description">
+                        <li>
+                            Designed & delivered <strong
+                                >MVP for a BLE-integrated Flutter cricket
+                                performance app</strong>
+                        </li>
+                        <li>
+                            Implemented <strong>BLE data parsing</strong> (speed,
+                            G-force, impact, orientation) and mock simulation tools
+                        </li>
+                        <li>
+                            Delivered functional MVP in <strong
+                                >under 4 weeks</strong
+                            >, facilitating hardware team testing
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const observerOptions = {
+        threshold: 0.2,
+        rootMargin: "0px 0px -100px 0px",
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll(".timeline-item").forEach((item) => {
+        observer.observe(item);
+    });
+</script>

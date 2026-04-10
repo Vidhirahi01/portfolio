@@ -1,0 +1,74 @@
+---
+// src/components/LocationCard.astro
+---
+---
+// LocationCard.astro
+const { location } = Astro.props;
+---
+
+<div class="card">
+  <h2>Your Location</h2>
+  {location ? (
+    <p>{location}</p>
+  ) : (
+    <p>Fetching location...</p>
+  )}
+</div>
+
+<style>
+  .card {
+    padding: 16px;
+    border-radius: 12px;
+    background: #1e1e1e;
+    color: white;
+    max-width: 300px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+</style>
+
+
+<html>
+  <body>
+    <div id="location-card"></div>
+
+    <script type="module">
+      const container = document.getElementById("location-card");
+
+      function renderCard(text) {
+        container.innerHTML = `
+          <div style="
+            padding:16px;
+            border-radius:12px;
+            background:#1e1e1e;
+            color:white;
+            max-width:300px;
+          ">
+            <h2>Your Location</h2>
+            <p>${text}</p>
+          </div>
+        `;
+      }
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          async (position) => {
+            const { latitude, longitude } = position.coords;
+
+            // Optional: Reverse geocoding
+            const res = await fetch(
+              `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
+            );
+            const data = await res.json();
+
+            renderCard(data.display_name);
+          },
+          () => {
+            renderCard("Permission denied");
+          }
+        );
+      } else {
+        renderCard("Geolocation not supported");
+      }
+    </script>
+  </body>
+</html>

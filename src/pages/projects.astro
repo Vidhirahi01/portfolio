@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/index.css";
+---
+
+<Layout>
+    <header>
+        <nav>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#CV">CV</a>
+                <a href="#Blogs">Blogs</a>
+                <a href="#Resume">Resume</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="projects-section">
+        <h1 class="projects-title">My Projects</h1>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3 class="project-title">Resido</h3>
+                <p class="project-description">
+                    A household services platform in India providing convenient
+                    and reliable digital solutions for customers.
+                </p>
+                <div class="project-tags">
+                    <span>Flutter</span>
+                    <span>Supabase</span>
+                    <span>Mobile App</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3 class="project-title">E-Signature App</h3>
+                <p class="project-description">
+                    Custom E-Signature application with secure authentication
+                    and real-time signature order logic.
+                </p>
+                <div class="project-tags">
+                    <span>Flutter</span>
+                    <span>Supabase</span>
+                    <span>PDF</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3 class="project-title">AthlezTech</h3>
+                <p class="project-description">
+                    BLE-integrated Flutter cricket performance app with data
+                    parsing for speed, G-force, impact, and orientation.
+                </p>
+                <div class="project-tags">
+                    <span>Flutter</span>
+                    <span>BLE</span>
+                    <span>Mobile App</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</Layout>
